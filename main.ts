@@ -1,4 +1,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-var n = readdirSync('/input')[0], b = readFileSync('/input/' + n).map(c => c ^ 32 * (26 > (c | 32) - 97 >>> 0));
-10 - b.at(-1) && b.push(10);
-writeFileSync('/output/' + n.slice(0, -2) + 'out', b);
+import { join, dirname, basename, resolve } from 'node:path';
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  writeFileSync('/output/' + name.slice(0, -2) + 'out', readFileSync(path).map((line) => line ^ 32 * (26 > (line | 32) - 97 >>> 0)));
+}
